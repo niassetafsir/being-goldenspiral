@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Being: A Golden Spiral — Philosophy, Art, Psychology, Spirituality</title>
+<meta name="description" content="Being: A Golden Spiral is a UK-based Community Interest Company at the intersection of philosophy, art, psychology, and spirituality. Founded by Dr Sahar Hasan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--teal:#0d2b2b;--teal-light:#1a3a3a;--brown:#2a1810;--brown-light:#3a2218;
+--gold:#C9A84C;--gold-dim:rgba(201,168,76,.15);--gold-glow:rgba(201,168,76,.3);
+--cream:#f5f0e8;--cream-dim:rgba(245,240,232,.7);
+--serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--arabic:'Amiri','Traditional Arabic',serif;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--teal);color:var(--cream);line-height:1.7;overflow-x:hidden}
+a{color:var(--gold);text-decoration:none;transition:opacity .2s}
+a:hover{opacity:.8}
+img{max-width:100%;display:block}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;transition:background .4s,box-shadow .4s}
+nav.scrolled{background:rgba(13,43,43,.97);box-shadow:0 2px 30px rgba(0,0,0,.4);backdrop-filter:blur(12px)}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--serif);font-size:1.15rem;color:var(--gold);font-weight:600;letter-spacing:.5px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--cream-dim);font-size:.85rem;font-weight:400;letter-spacing:.8px;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover,.nav-links a:focus{color:var(--gold);opacity:1}
+.nav-toggle{display:none;background:none;border:none;color:var(--gold);font-size:1.6rem;cursor:pointer}
+
+@media(max-width:768px){
+.nav-links{position:fixed;top:0;right:-100%;width:70%;max-width:300px;height:100vh;background:var(--teal);flex-direction:column;padding:80px 32px 32px;gap:24px;transition:right .35s ease;box-shadow:-4px 0 30px rgba(0,0,0,.5)}
+.nav-links.open{right:0}
+.nav-toggle{display:block;z-index:101}
+}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:120px 24px 80px}
+.hero-bg{position:absolute;inset:0;opacity:.08}
+.hero-spiral{position:absolute;width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.06;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-content{position:relative;z-index:2;max-width:720px}
+.hero h1{font-family:var(--serif);font-size:clamp(2.2rem,6vw,4rem);color:var(--gold);font-weight:600;line-height:1.15;margin-bottom:8px}
+.hero h1 span{display:block;font-size:.45em;font-weight:400;color:var(--cream-dim);font-family:var(--sans);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero .tagline{font-size:clamp(1rem,2.2vw,1.25rem);color:var(--cream-dim);font-style:italic;font-family:var(--serif);max-width:600px;margin:24px auto 40px;line-height:1.6}
+.hero .scroll-hint{display:inline-block;color:var(--gold);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;animation:bounce 2.5s ease infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(transparent,var(--teal))}
+
+/* SECTIONS */
+section{padding:100px 0}
+.section-label{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:500}
+.section-title{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.6rem);color:var(--cream);line-height:1.2;margin-bottom:20px}
+.section-divider{width:60px;height:2px;background:var(--gold);margin:0 auto 48px;border-radius:2px}
+.text-center{text-align:center}
+
+/* THE PROBLEM */
+.problem{background:var(--brown);position:relative}
+.problem::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+.problem-text{max-width:700px;margin:0 auto;font-size:clamp(1.05rem,2vw,1.2rem);line-height:1.9;color:var(--cream-dim);text-align:center}
+.problem-text em{color:var(--gold);font-style:normal;font-weight:500}
+
+/* VISION */
+.vision-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}
+.pillar{text-align:center;padding:36px 16px;border:1px solid var(--gold-dim);border-radius:8px;transition:border-color .3s,transform .3s}
+.pillar:hover{border-color:var(--gold);transform:translateY(-4px)}
+.pillar-icon{font-size:2rem;margin-bottom:16px}
+.pillar h3{font-family:var(--serif);font-size:1.15rem;color:var(--gold);margin-bottom:8px}
+.pillar p{font-size:.88rem;color:var(--cream-dim);line-height:1.6}
+.vision-quote{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--cream-dim);text-align:center;margin-top:48px;max-width:600px;margin-left:auto;margin-right:auto}
+@media(max-width:768px){.vision-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.vision-grid{grid-template-columns:1fr}}
+
+/* WHAT WE DO */
+.services{background:var(--brown)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:48px}
+.service-card{background:rgba(201,168,76,.04);border:1px solid var(--gold-dim);border-radius:10px;padding:32px 24px;text-align:center;transition:all .3s}
+.service-card:hover{background:rgba(201,168,76,.08);border-color:var(--gold);transform:translateY(-3px)}
+.service-card .icon{font-size:1.8rem;margin-bottom:16px}
+.service-card h3{font-family:var(--serif);font-size:1.05rem;color:var(--gold);margin-bottom:8px}
+.service-card p{font-size:.85rem;color:var(--cream-dim)}
+
+/* EVENT */
+.event-card{max-width:700px;margin:48px auto 0;background:linear-gradient(135deg,rgba(201,168,76,.06),rgba(201,168,76,.02));border:1px solid var(--gold-dim);border-radius:14px;overflow:hidden}
+.event-badge{background:var(--gold);color:var(--teal);font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:8px 20px;text-align:center}
+.event-body{padding:40px 36px}
+.event-body h3{font-family:var(--serif);font-size:clamp(1.2rem,3vw,1.6rem);color:var(--cream);line-height:1.35;margin-bottom:8px}
+.event-body .event-subtitle{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1rem;margin-bottom:24px}
+.event-detail{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--cream-dim)}
+.event-detail .icon{color:var(--gold);flex-shrink:0;width:20px;text-align:center}
+.event-cta{display:inline-block;margin-top:24px;background:var(--gold);color:var(--teal);padding:14px 36px;border-radius:6px;font-weight:600;font-size:.9rem;letter-spacing:.5px;transition:all .3s}
+.event-cta:hover{opacity:1;transform:translateY(-2px);box-shadow:0 6px 24px rgba(201,168,76,.3)}
+@media(max-width:480px){.event-body{padding:28px 20px}}
+
+/* PUBLICATIONS */
+.publications{background:var(--brown)}
+.books-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:48px}
+.book-card{background:rgba(13,43,43,.4);border:1px solid var(--gold-dim);border-radius:10px;overflow:hidden;transition:all .3s}
+.book-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.book-cover{height:220px;background:linear-gradient(145deg,var(--teal-light),var(--teal));display:flex;align-items:center;justify-content:center;position:relative}
+.book-cover::after{content:'Coming Soon';position:absolute;top:16px;right:-30px;background:var(--gold);color:var(--teal);font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 40px;transform:rotate(45deg)}
+.book-cover .placeholder{font-family:var(--serif);color:var(--gold-dim);font-size:2.5rem}
+.book-info{padding:24px 20px}
+.book-info h3{font-family:var(--serif);font-size:1.05rem;color:var(--cream);margin-bottom:6px}
+.book-info p{font-size:.82rem;color:var(--cream-dim)}
+.book-info .preorder{display:inline-block;margin-top:14px;border:1px solid var(--gold);color:var(--gold);padding:8px 20px;border-radius:4px;font-size:.78rem;letter-spacing:1px;text-transform:uppercase;transition:all .3s;cursor:default;opacity:.6}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:48px}
+.about-text p{color:var(--cream-dim);margin-bottom:16px;font-size:.95rem;line-height:1.8}
+.about-bio{background:rgba(201,168,76,.04);border:1px solid var(--gold-dim);border-radius:10px;padding:36px 28px}
+.about-bio h3{font-family:var(--serif);color:var(--gold);font-size:1.2rem;margin-bottom:16px}
+.about-bio p{color:var(--cream-dim);font-size:.9rem;line-height:1.7}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+
+/* VERSE */
+.verse{background:var(--brown);text-align:center;padding:120px 0;position:relative}
+.verse::before,.verse::after{content:'';position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+.verse::before{top:0}.verse::after{bottom:0}
+.verse-ref{font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:32px}
+.verse-arabic{font-family:var(--arabic);font-size:clamp(1.6rem,4vw,2.4rem);color:var(--gold);line-height:2;direction:rtl;max-width:800px;margin:0 auto 32px;font-weight:400}
+.verse-english{font-family:var(--serif);font-style:italic;font-size:clamp(1rem,2vw,1.2rem);color:var(--cream-dim);max-width:650px;margin:0 auto;line-height:1.8}
+
+/* CONTACT */
+.contact{background:var(--teal)}
+.contact-inner{max-width:560px;margin:0 auto;text-align:center}
+.contact-inner p{color:var(--cream-dim);margin-bottom:32px;font-size:.95rem}
+.email-form{display:flex;gap:12px;margin-bottom:32px}
+.email-form input{flex:1;padding:14px 20px;background:rgba(255,255,255,.06);border:1px solid var(--gold-dim);border-radius:6px;color:var(--cream);font-family:var(--sans);font-size:.9rem;outline:none;transition:border-color .3s}
+.email-form input:focus{border-color:var(--gold)}
+.email-form input::placeholder{color:rgba(245,240,232,.35)}
+.email-form button{padding:14px 28px;background:var(--gold);color:var(--teal);border:none;border-radius:6px;font-family:var(--sans);font-weight:600;font-size:.85rem;letter-spacing:.5px;cursor:pointer;transition:all .3s;white-space:nowrap}
+.email-form button:hover{box-shadow:0 4px 20px rgba(201,168,76,.3);transform:translateY(-1px)}
+.social-links{display:flex;justify-content:center;gap:20px;margin-top:8px}
+.social-links a{display:flex;align-items:center;gap:8px;color:var(--cream-dim);font-size:.88rem;transition:color .3s}
+.social-links a:hover{color:var(--gold);opacity:1}
+@media(max-width:480px){.email-form{flex-direction:column}}
+
+/* FOOTER */
+footer{background:rgba(0,0,0,.2);padding:32px 0;text-align:center}
+footer p{font-size:.78rem;color:rgba(245,240,232,.35);letter-spacing:.5px}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* GOLDEN SPIRAL SVG BG */
+.spiral-bg{position:fixed;top:50%;left:50%;width:900px;height:900px;transform:translate(-50%,-50%);opacity:.018;pointer-events:none;z-index:0}
+</style>
+</head>
+<body>
+
+<!-- SPIRAL BG -->
+<svg class="spiral-bg" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M250 250 C250 140,360 50,450 50 C540 50,600 140,600 250 C600 410,450 530,300 530 C170 530,60 410,60 250 C60 100,170-10,300-10 C500-10,650 140,650 350" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+<path d="M250 250 C250 195,295 150,350 150 C405 150,450 195,450 250 C450 330,380 390,300 390 C220 390,155 330,155 250 C155 170,220 110,300 110 C410 110,490 190,490 300" stroke="#C9A84C" stroke-width="1" fill="none"/>
+<path d="M250 250 C250 222,272 200,300 200 C328 200,350 222,350 250 C350 290,320 320,280 320 C240 320,210 290,210 250 C210 210,240 180,280 180 C330 180,370 220,370 270" stroke="#C9A84C" stroke-width=".8" fill="none"/>
+</svg>
+
+<!-- NAV -->
+<nav id="nav">
+<div class="container">
+<a href="#" class="nav-logo">Being: A Golden Spiral</a>
+<button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+<ul class="nav-links" id="navLinks">
+<li><a href="#problem">The Problem</a></li>
+<li><a href="#vision">Vision</a></li>
+<li><a href="#services">What We Do</a></li>
+<li><a href="#event">Events</a></li>
+<li><a href="publications.html">Publications</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Join Us</a></li>
+</ul>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+<svg class="hero-spiral" viewBox="0 0 500 500" fill="none">
+<path d="M250 250C250 112,362 0,500 0" stroke="#C9A84C" stroke-width="1" fill="none"/>
+<path d="M250 250C250 112,362 0,500 0C638 0,750 112,750 250" stroke="#C9A84C" stroke-width="1" fill="none"/>
+<path d="M250 250C250 112,362 0,500 0C638 0,750 112,750 250C750 388,638 500,500 500" stroke="#C9A84C" stroke-width="1" fill="none"/>
+<path d="M250 250C250 112,362 0,500 0C638 0,750 112,750 250C750 388,638 500,500 500C362 500,250 388,250 250" stroke="#C9A84C" stroke-width=".8" fill="none"/>
+<path d="M250 250C250 181,306 125,375 125C444 125,500 181,500 250C500 319,444 375,375 375C306 375,250 319,250 250" stroke="#C9A84C" stroke-width=".6" fill="none"/>
+<path d="M312 250C312 215,340 187,375 187C410 187,438 215,438 250C438 285,410 312,375 312C340 312,312 285,312 250" stroke="#C9A84C" stroke-width=".5" fill="none"/>
+</svg>
+<div class="hero-content">
+<h1><span>Community Interest Company</span>Being: A Golden Spiral</h1>
+<p class="tagline">Coming back to your fitrah at the intersection of philosophy, art, psychology, and spirituality</p>
+<a href="#problem" class="scroll-hint">Discover ↓</a>
+</div>
+</section>
+
+<!-- THE PROBLEM -->
+<section class="problem" id="problem">
+<div class="container text-center reveal">
+<p class="section-label">The Problem</p>
+<h2 class="section-title">A Growing Need to Return</h2>
+<div class="section-divider"></div>
+<div class="problem-text">
+<p>In the 21st century, we have more access than ever before. Unlimited information, yet rising anxiety. Thousands of online connections, yet deeper loneliness. Achievements that don't satisfy. A lingering sense of incompleteness.</p>
+<p style="margin-top:24px"><em>Who am I? Who am I meant to be?</em></p>
+<p style="margin-top:24px">There is a growing need to return. To reconnect. To rediscover our essence.</p>
+</div>
+</div>
+</section>
+
+<!-- VISION -->
+<section class="vision" id="vision">
+<div class="container text-center">
+<div class="reveal">
+<p class="section-label">Our Vision</p>
+<h2 class="section-title">Four Pillars, One Fitrah</h2>
+<div class="section-divider"></div>
+</div>
+<div class="vision-grid reveal">
+<div class="pillar">
+<div class="pillar-icon">◇</div>
+<h3>Philosophy</h3>
+<p>Engaging with the great questions of existence through the Islamic intellectual tradition and beyond.</p>
+</div>
+<div class="pillar">
+<div class="pillar-icon">✦</div>
+<h3>Art</h3>
+<p>Beauty as a doorway to truth — exploring the sacred through creative expression and aesthetic contemplation.</p>
+</div>
+<div class="pillar">
+<div class="pillar-icon">◎</div>
+<h3>Psychology</h3>
+<p>Understanding the self through the lens of both modern psychology and the classical science of the soul.</p>
+</div>
+<div class="pillar">
+<div class="pillar-icon">❋</div>
+<h3>Spirituality</h3>
+<p>The lived practice of drawing near — cultivating presence, sincerity, and connection to the Divine.</p>
+</div>
+</div>
+<p class="vision-quote reveal">"The spiral represents the cyclical nature of the journey. With every return, an ascension."</p>
+</div>
+</section>
+
+<!-- WHAT WE DO -->
+<section class="services" id="services">
+<div class="container text-center">
+<div class="reveal">
+<p class="section-label">What We Do</p>
+<h2 class="section-title">Pathways to Wholeness</h2>
+<div class="section-divider"></div>
+</div>
+<div class="services-grid reveal">
+<div class="service-card">
+<div class="icon">🎤</div>
+<h3>Live Events &amp; Interactive Sessions</h3>
+<p>Workshops, talks, and guided conversations that bring ancient wisdom to life.</p>
+</div>
+<div class="service-card">
+<div class="icon">📖</div>
+<h3>Publications, Articles &amp; Translations</h3>
+<p>Original writings and curated translations across our four pillars.</p>
+</div>
+<div class="service-card">
+<div class="icon">🎧</div>
+<h3>Faith-Based Transformation Audios</h3>
+<p>Guided reflections and audio programmes for inner development.</p>
+</div>
+<div class="service-card">
+<div class="icon">🤝</div>
+<h3>Access to Coaches &amp; Therapists</h3>
+<p>Connecting you with professionals grounded in both tradition and modern practice.</p>
+</div>
+<div class="service-card">
+<div class="icon">🏕️</div>
+<h3>Retreats &amp; Workshops</h3>
+<p>Immersive experiences designed for deep reflection and transformation.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- UPCOMING EVENT -->
+<section class="event-section" id="event">
+<div class="container text-center">
+<div class="reveal">
+<p class="section-label">Upcoming Event</p>
+<h2 class="section-title">Join Us This Ramadan</h2>
+<div class="section-divider"></div>
+</div>
+<div class="event-card reveal">
+<div class="event-badge">Ramadan 2026 · Limited Seats</div>
+<div class="event-body">
+<h3>When Shame Lies to You: How a False Self Is Formed and How Your True Self Is Restored</h3>
+<p class="event-subtitle">Interactive Qur'an &amp; Philosophy Session with Dr Abdul Latif Finch</p>
+<div class="event-detail"><span class="icon">🤝</span><span>In partnership with Kismet Café</span></div>
+<div class="event-detail"><span class="icon">📅</span><span>Friday 20 February 2026 · Doors open at 4:00 PM</span></div>
+<div class="event-detail"><span class="icon">📍</span><span>104 Cavell Street, London E1 2JA</span></div>
+<div class="event-detail"><span class="icon">🍽️</span><span>Iftar included · Isha &amp; Taraweeh at 8:40 PM</span></div>
+<a href="https://www.kismetcafe.co.uk/ramadan" target="_blank" rel="noopener" class="event-cta">Get Tickets →</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="publications" id="publications">
+<div class="container text-center">
+<div class="reveal">
+<p class="section-label">Publication House</p>
+<h2 class="section-title">Coming Soon</h2>
+<div class="section-divider"></div>
+<p style="max-width:680px;margin:0 auto 12px;color:var(--cream-dim);font-size:.95rem;line-height:1.8">Being: A Golden Spiral Publication House is dedicated to producing works that bridge the gap between traditional wisdom and contemporary thought. We publish original writings, translations, and curated collections across spirituality, philosophy, psychology, and the arts — giving voice to ideas that nurture the mind and nourish the soul.</p>
+</div>
+<div class="books-grid reveal">
+<div class="book-card">
+<div class="book-cover"><span class="placeholder">۱</span></div>
+<div class="book-info">
+<h3>The Return to Fitrah</h3>
+<p>A philosophical exploration of innate human nature</p>
+<span class="preorder">Pre-order Soon</span>
+</div>
+</div>
+<div class="book-card">
+<div class="book-cover"><span class="placeholder">۲</span></div>
+<div class="book-info">
+<h3>Mirrors of the Soul</h3>
+<p>Psychology, spirituality, and the art of self-knowledge</p>
+<span class="preorder">Pre-order Soon</span>
+</div>
+</div>
+<div class="book-card">
+<div class="book-cover"><span class="placeholder">۳</span></div>
+<div class="book-info">
+<h3>Sacred Geometries</h3>
+<p>Art and contemplation in the Islamic tradition</p>
+<span class="preorder">Pre-order Soon</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+<div class="container">
+<div class="text-center reveal">
+<p class="section-label">About Us</p>
+<h2 class="section-title">Who We Are</h2>
+<div class="section-divider"></div>
+</div>
+<div class="about-grid reveal">
+<div class="about-text">
+<p><strong style="color:var(--gold)">Being: A Golden Spiral</strong> is a UK-based Community Interest Company (CIC) and cultural centre dedicated to nurturing the whole human being — mind, heart, and soul.</p>
+<p>We create spaces where philosophy, art, psychology, and spirituality intersect — offering events, publications, and programmes that help people reconnect with their fitrah: their innate, primordial nature.</p>
+<p>Rooted in the Islamic intellectual and spiritual tradition, our work speaks to anyone seeking depth, meaning, and transformation in the modern world.</p>
+</div>
+<div class="about-bio">
+<h3>Dr Sahar Hasan</h3>
+<p>Dr Sahar Hasan is the founder and director of Being: A Golden Spiral. A scholar and practitioner at the intersection of Islamic thought and contemporary life, she brings deep study across philosophy, psychology, and the sacred sciences to create spaces for transformation and return.</p>
+<p style="margin-top:12px;font-style:italic;color:var(--gold);font-size:.85rem">Full biography coming soon.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- THE VERSE -->
+<section class="verse" id="verse">
+<div class="container reveal">
+<p class="verse-ref">Sūrat Fuṣṣilat · 41:53</p>
+<p class="verse-arabic">سَنُرِيهِمْ ءَايَـٰتِنَا فِى ٱلْـَٔافَاقِ وَفِىٓ أَنفُسِهِمْ حَتَّىٰ يَتَبَيَّنَ لَهُمْ أَنَّهُ ٱلْحَقُّ ۗ أَوَلَمْ يَكْفِ بِرَبِّكَ أَنَّهُۥ عَلَىٰ كُلِّ شَىْءٍۢ شَهِيدٌ</p>
+<p class="verse-english">"We will show them Our signs in the horizons and within themselves until it becomes clear to them that it is the truth. But is it not sufficient concerning your Lord that He is, over all things, a Witness?"</p>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="container text-center">
+<div class="reveal">
+<p class="section-label">Join Us</p>
+<h2 class="section-title">Stay Connected</h2>
+<div class="section-divider"></div>
+</div>
+<div class="contact-inner reveal">
+<p>Be the first to know about upcoming events, publications, and programmes. Join our community.</p>
+<form class="email-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you ✓';this.querySelector('input').value=''">
+<input type="email" placeholder="Your email address" required aria-label="Email address">
+<button type="submit">Subscribe</button>
+</form>
+<div class="social-links">
+<a href="https://www.instagram.com/being.goldenspiral/" target="_blank" rel="noopener">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+<span>@being.goldenspiral</span>
+</a>
+<a href="mailto:info@beinggoldenspiral.com">
+<span>✉ info@beinggoldenspiral.com</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<p>© 2026 Being: A Golden Spiral CIC · All rights reserved</p>
+</div>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>60)});
+
+// Mobile menu
+const toggle=document.getElementById('navToggle'),links=document.getElementById('navLinks');
+toggle.addEventListener('click',()=>{links.classList.toggle('open');toggle.textContent=links.classList.contains('open')?'✕':'☰'});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');toggle.textContent='☰'}));
+
+// Scroll reveal
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
